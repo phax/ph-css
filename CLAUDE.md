@@ -36,6 +36,8 @@ mvn license:check
 - **`ph-css/`** - Core library: CSS parsing, object model, and serialization
 - **`ph-csscompress-maven-plugin/`** - Maven Mojo for CSS compression at build time
 
+The library version is available at runtime via `com.helger.css.CCssVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via `BuildVersionInfo` (ph-commons 12.9.2+) from `ph-css/src/main/resources/ph-css-version.properties`, which Maven filters (`${project.version}`, `${maven.build.timestamp}`); `ph-css/pom.xml` filters `*.properties` resources only.
+
 ## Architecture
 
 ### Parser (JavaCC-generated)

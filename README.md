@@ -328,6 +328,10 @@ Configuration items are:
 
 ## News and noteworthy
 
+v8.4.2 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added the new class `CCssVersion` in `ph-css` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-css-version.properties`
+
 v8.4.1 - 2026-11-14
 * Updated to ph-commons 12.7.1 - including the BOM usage
 
