@@ -18,6 +18,7 @@ package com.helger.css.reader.errorhandler;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.Nonempty;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -27,6 +28,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 5.0.2
  */
+@Immutable
 public class DoNothingCSSInterpretErrorHandler implements ICSSInterpretErrorHandler
 {
   public DoNothingCSSInterpretErrorHandler ()

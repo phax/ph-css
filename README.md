@@ -331,6 +331,11 @@ Configuration items are:
 v8.4.2 - work in progress
 * Requires at least ph-commons 12.9.2
 * Added the new class `CCssVersion` in `ph-css` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-css-version.properties`
+* The forbidden-apis check now runs for all modules, with the `ph-forbidden-apis` signatures
+* `CSSReader.readFromStream` passes an invalid `@charset` declaration to the parse exception callback instead of silently returning `null`
+* Added the missing `@Immutable` / `@NotThreadSafe` annotations, and a `@deprecated` Javadoc tag naming the replacement to all deprecated elements
+* `ph-csscompress-maven-plugin` declares its goal and parameters with the Maven plugin annotations instead of the legacy Javadoc tags.
+  The parameter names and defaults are unchanged
 
 v8.4.1 - 2026-11-14
 * Updated to ph-commons 12.7.1 - including the BOM usage

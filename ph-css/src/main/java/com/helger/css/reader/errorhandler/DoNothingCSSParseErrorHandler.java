@@ -19,6 +19,7 @@ package com.helger.css.reader.errorhandler;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.Nonempty;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.css.parser.ParseException;
@@ -30,6 +31,7 @@ import com.helger.css.parser.Token;
  *
  * @author Philip Helger
  */
+@Immutable
 public class DoNothingCSSParseErrorHandler implements ICSSParseErrorHandler
 {
   public DoNothingCSSParseErrorHandler ()

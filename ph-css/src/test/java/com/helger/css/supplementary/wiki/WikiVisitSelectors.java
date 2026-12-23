@@ -17,6 +17,8 @@
 package com.helger.css.supplementary.wiki;
 
 import org.jspecify.annotations.NonNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -34,6 +36,8 @@ import com.helger.css.writer.CSSWriterSettings;
  */
 public final class WikiVisitSelectors
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (WikiVisitSelectors.class);
+
   public void readAllSelectors ()
   {
     final String sStyle = "blockquote p,\r\n" +
@@ -58,6 +62,6 @@ public final class WikiVisitSelectors
         aAllSelectors.add (aSelector.getAsCSSString (new CSSWriterSettings ()));
       }
     });
-    System.out.println (aAllSelectors);
+    LOGGER.info (aAllSelectors.toString ());
   }
 }

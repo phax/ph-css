@@ -20,6 +20,9 @@ import java.io.File;
 import java.net.MalformedURLException;
 import java.nio.charset.StandardCharsets;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.string.StringImplode;
 import com.helger.base.string.StringReplace;
@@ -38,6 +41,8 @@ import com.helger.xml.microdom.util.MicroVisitor;
 
 public class MainFetchW3C_CSSTests
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (MainFetchW3C_CSSTests.class);
+
   public static void main (final String [] args) throws MalformedURLException
   {
     _fetch ("http://www.w3.org/Style/CSS/Test/CSS3/Selectors/current/xml/full/flat/",
@@ -47,7 +52,7 @@ public class MainFetchW3C_CSSTests
   private static void _fetch (final String sURL, final String sDestDir) throws MalformedURLException
   {
     final ICommonsList <String> aCSSFilenames = new CommonsArrayList <> ();
-    System.out.println ("Fetching from " + sURL);
+    LOGGER.info ("Fetching from " + sURL);
     final ICommonsList <String> aIndex = StreamHelperExt.readStreamLines (new URLResource (sURL + "index.html"),
                                                                           StandardCharsets.UTF_8);
     {
@@ -82,11 +87,11 @@ public class MainFetchW3C_CSSTests
       }
     });
 
-    System.out.println ("Fetching a total of " + aCSSFilenames.size () + " files");
+    LOGGER.info ("Fetching a total of " + aCSSFilenames.size () + " files");
     int i = 0;
     for (final String sCSSFilename : aCSSFilenames)
     {
-      System.out.println ("  " + (++i) + ".: " + sCSSFilename);
+      LOGGER.info ("  " + (++i) + ".: " + sCSSFilename);
       final String sContent = StreamHelper.getAllBytesAsString (new URLResource (sURL + sCSSFilename),
                                                                 StandardCharsets.UTF_8);
       SimpleFileIO.writeFile (new File (sDestDir, sCSSFilename), sContent, StandardCharsets.UTF_8);

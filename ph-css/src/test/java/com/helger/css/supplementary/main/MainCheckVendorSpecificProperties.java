@@ -16,6 +16,9 @@
  */
 package com.helger.css.supplementary.main;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.helger.css.property.ECSSProperty;
 
 /**
@@ -25,6 +28,8 @@ import com.helger.css.property.ECSSProperty;
  */
 public class MainCheckVendorSpecificProperties
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (MainCheckVendorSpecificProperties.class);
+
   public static void main (final String [] args) throws Exception
   {
     for (final ECSSProperty e : ECSSProperty.values ())
@@ -32,8 +37,8 @@ public class MainCheckVendorSpecificProperties
       {
         final String sGenericName = e.getVendorIndependentName ();
         if (ECSSProperty.getFromNameOrNull (sGenericName) != null)
-          System.out.println (e + " can be replaced!");
+          LOGGER.info (e + " can be replaced!");
       }
-    System.out.println ("Done");
+    LOGGER.info ("Done");
   }
 }

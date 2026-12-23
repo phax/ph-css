@@ -22,6 +22,7 @@ import java.nio.charset.StandardCharsets;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.base.clone.ICloneable;
@@ -37,6 +38,7 @@ import com.helger.css.reader.errorhandler.ICSSParseErrorHandler;
  * @author Philip Helger
  * @since 3.8.2
  */
+@NotThreadSafe
 public class CSSReaderSettings implements ICloneable <CSSReaderSettings>
 {
   public static final Charset DEFAULT_CHARSET = StandardCharsets.ISO_8859_1;

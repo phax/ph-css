@@ -24,6 +24,8 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.helger.base.lang.clazz.ClassHelper;
 import com.helger.base.name.IHasName;
@@ -49,6 +51,8 @@ import com.helger.xml.serialize.write.XMLWriterSettings;
  */
 public class MainCreateSupportedCSSPropertiesFile
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (MainCreateSupportedCSSPropertiesFile.class);
+
   private static void _boolean (@NonNull final IMicroElement td, final boolean bSet, @Nullable final String sTitle)
   {
     if (bSet)
@@ -193,6 +197,6 @@ public class MainCreateSupportedCSSPropertiesFile
     SimpleFileIO.writeFile (new File ("src/main/resources/supported-css-properties.html"),
                             sHTML.toString (),
                             StandardCharsets.UTF_8);
-    System.out.println ("Done");
+    LOGGER.info ("Done");
   }
 }

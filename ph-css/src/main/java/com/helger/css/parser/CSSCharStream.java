@@ -22,6 +22,7 @@ import java.util.Arrays;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.Nonnegative;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
@@ -33,6 +34,7 @@ import com.helger.base.io.stream.StreamHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class CSSCharStream implements CharStream
 {
   private static final int DEFAULT_BUF_SIZE = 4096;

@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.Nonnegative;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
@@ -38,6 +39,7 @@ import com.helger.typeconvert.trait.IGetterDirectTrait;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CSSNode implements Node, ICommonsIterable <CSSNode>, IGetterDirectTrait
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (CSSNode.class);

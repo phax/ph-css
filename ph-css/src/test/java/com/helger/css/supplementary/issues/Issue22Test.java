@@ -22,6 +22,8 @@ import static org.junit.Assert.assertTrue;
 import java.nio.charset.StandardCharsets;
 
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.helger.css.decl.CascadingStyleSheet;
 import com.helger.css.reader.CSSReader;
@@ -38,6 +40,8 @@ import com.helger.io.resource.IReadableResource;
  */
 public final class Issue22Test
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (Issue22Test.class);
+
   @Test
   public void testIssue ()
   {
@@ -49,6 +53,6 @@ public final class Issue22Test
                                                                                        .setCustomErrorHandler (new LoggingCSSParseErrorHandler ()));
     assertNotNull (aCSS);
     if (false)
-      System.out.println (new CSSWriter ().getCSSAsString (aCSS));
+      LOGGER.info (new CSSWriter ().getCSSAsString (aCSS));
   }
 }

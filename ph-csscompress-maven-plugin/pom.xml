@@ -72,6 +72,12 @@
       <version>${maven.core.version}</version>
       <scope>provided</scope>
     </dependency>
+    <dependency>
+      <groupId>org.apache.maven.plugin-tools</groupId>
+      <artifactId>maven-plugin-annotations</artifactId>
+      <version>${maven.annot.version}</version>
+      <scope>provided</scope>
+    </dependency>
     
     <dependency>
       <groupId>com.helger</groupId>

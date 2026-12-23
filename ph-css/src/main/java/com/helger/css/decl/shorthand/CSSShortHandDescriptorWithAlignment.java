@@ -18,6 +18,7 @@ package com.helger.css.decl.shorthand;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.collection.commons.CommonsArrayList;
@@ -34,6 +35,7 @@ import com.helger.css.property.ECSSProperty;
  *
  * @author Philip Helger
  */
+@Immutable
 public class CSSShortHandDescriptorWithAlignment extends CSSShortHandDescriptor
 {
   public CSSShortHandDescriptorWithAlignment (@NonNull final ECSSProperty eProperty,

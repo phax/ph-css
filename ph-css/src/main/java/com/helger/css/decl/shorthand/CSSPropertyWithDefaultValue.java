@@ -18,6 +18,7 @@ package com.helger.css.decl.shorthand;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.css.property.ICSSProperty;
@@ -28,6 +29,7 @@ import com.helger.css.property.ICSSProperty;
  * @author Philip Helger
  * @since 3.7.4
  */
+@Immutable
 public final class CSSPropertyWithDefaultValue
 {
   private final ICSSProperty m_aProperty;

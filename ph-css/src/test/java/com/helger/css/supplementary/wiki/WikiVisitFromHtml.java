@@ -17,6 +17,8 @@
 package com.helger.css.supplementary.wiki;
 
 import org.jspecify.annotations.NonNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.helger.css.decl.CSSDeclaration;
 import com.helger.css.decl.CSSDeclarationList;
@@ -34,6 +36,8 @@ import com.helger.css.writer.CSSWriterSettings;
  */
 public final class WikiVisitFromHtml
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (WikiVisitFromHtml.class);
+
   public static void readFromStyleAttributeWithAPI ()
   {
     final String sStyle = "color:red; background:fixed !important";
@@ -42,10 +46,10 @@ public final class WikiVisitFromHtml
       throw new IllegalStateException ("Failed to parse CSS: " + sStyle);
     // For all contained declarations
     for (final CSSDeclaration aDeclaration : aDeclList.getAllDeclarations ())
-      System.out.println (aDeclaration.getProperty () +
-                          ": " +
-                          aDeclaration.getExpression ().getAsCSSString (new CSSWriterSettings ()) +
-                          (aDeclaration.isImportant () ? " (important)" : " (not important)"));
+      LOGGER.info (aDeclaration.getProperty () +
+                   ": " +
+                   aDeclaration.getExpression ().getAsCSSString (new CSSWriterSettings ()) +
+                   (aDeclaration.isImportant () ? " (important)" : " (not important)"));
   }
 
   public static void readFromStyleAttributeWithVisitor ()
@@ -60,10 +64,10 @@ public final class WikiVisitFromHtml
       @Override
       public void onDeclaration (@NonNull final CSSDeclaration aDeclaration)
       {
-        System.out.println (aDeclaration.getProperty () +
-                            ": " +
-                            aDeclaration.getExpression ().getAsCSSString (new CSSWriterSettings ()) +
-                            (aDeclaration.isImportant () ? " (important)" : " (not important)"));
+        LOGGER.info (aDeclaration.getProperty () +
+                     ": " +
+                     aDeclaration.getExpression ().getAsCSSString (new CSSWriterSettings ()) +
+                     (aDeclaration.isImportant () ? " (important)" : " (not important)"));
       }
     };
     CSSVisitor.visitAllDeclarations (aDeclList, aVisitor);

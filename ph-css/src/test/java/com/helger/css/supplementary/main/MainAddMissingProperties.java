@@ -16,6 +16,9 @@
  */
 package com.helger.css.supplementary.main;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.helger.css.property.CCSSProperties;
 import com.helger.css.property.ECSSProperty;
 
@@ -27,6 +30,8 @@ import com.helger.css.property.ECSSProperty;
  */
 public class MainAddMissingProperties
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (MainAddMissingProperties.class);
+
   public static void main (final String [] args) throws Exception
   {
     boolean bFieldEmitted = false;
@@ -44,16 +49,16 @@ public class MainAddMissingProperties
         if (!bHasField)
         {
           if (e.getClass ().getField (e.name ()).getAnnotation (Deprecated.class) != null)
-            System.out.println ("@Deprecated");
-          System.out.println ("public static final ICSSProperty " +
-                              e.name () +
-                              " = new CSSPropertyFree (ECSSProperty." +
-                              e.name () +
-                              ");");
+            LOGGER.info ("@Deprecated");
+          LOGGER.info ("public static final ICSSProperty " +
+                       e.name () +
+                       " = new CSSPropertyFree (ECSSProperty." +
+                       e.name () +
+                       ");");
           bFieldEmitted = true;
         }
       }
     if (!bFieldEmitted)
-      System.out.println ("All fields present");
+      LOGGER.info ("All fields present");
   }
 }

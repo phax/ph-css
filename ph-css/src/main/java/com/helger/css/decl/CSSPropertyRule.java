@@ -19,6 +19,7 @@ package com.helger.css.decl;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -42,6 +43,7 @@ import com.helger.css.ICSSWriterSettings;
  *
  * @author Mike Wiedenbauer
  */
+@NotThreadSafe
 public class CSSPropertyRule extends AbstractHasTopLevelRules implements ICSSTopLevelRule, ICSSSourceLocationAware
 {
   private final String m_sIdentifier;

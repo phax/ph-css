@@ -24,6 +24,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.function.Consumer;
 
 import org.jspecify.annotations.NonNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.WillClose;
 import com.helger.annotation.WillNotClose;
@@ -34,6 +36,8 @@ import com.helger.io.file.FileHelper;
 
 public class CSSTokenizer
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (CSSTokenizer.class);
+
   private static final String CHARSET = "@charset \"";
 
   private final Charset m_aFallbackEncoding;
@@ -117,19 +121,19 @@ public class CSSTokenizer
           if (m_bDebugMode)
           {
             final int nValue = aCP.getValue ();
-            System.out.println ("[" +
-                                aReader.getTokenStartLineNumber () +
-                                ":" +
-                                aReader.getTokenStartColumnNumber () +
-                                "] - " +
-                                (eTokenStartType == ECSSTokenStartType.EOF ? "EOF"
-                                                                           : "read CP " +
-                                                                             (nValue >= 0x20 && nValue <= 0x7f
-                                                                                                               ? Character.toString ((char) nValue)
-                                                                                                               : "0x" +
-                                                                                                                 Integer.toHexString (nValue)) +
-                                                                             " as " +
-                                                                             eTokenStartType));
+            LOGGER.info ("[" +
+                         aReader.getTokenStartLineNumber () +
+                         ":" +
+                         aReader.getTokenStartColumnNumber () +
+                         "] - " +
+                         (eTokenStartType == ECSSTokenStartType.EOF ? "EOF"
+                                                                    : "read CP " +
+                                                                      (nValue >= 0x20 && nValue <= 0x7f
+                                                                                                        ? Character.toString ((char) nValue)
+                                                                                                        : "0x" +
+                                                                                                          Integer.toHexString (nValue)) +
+                                                                      " as " +
+                                                                      eTokenStartType));
           }
 
           if (eTokenStartType == ECSSTokenStartType.EOF)
@@ -176,7 +180,7 @@ public class CSSTokenizer
             default:
               if (false)
                 throw new IllegalStateException ("Unsupported token start type " + eTokenStartType);
-              System.err.println ("Unsupported token start type " + eTokenStartType);
+              LOGGER.error ("Unsupported token start type " + eTokenStartType);
           }
 
           if (aToken != null)
@@ -191,7 +195,7 @@ public class CSSTokenizer
     final File f = new File ("src/test/resources/testfiles/css30/good/pure-min.css");
     try (InputStream aIS = StreamHelper.getBuffered (FileHelper.getInputStream (f)))
     {
-      new CSSTokenizer ().setDebugMode (false).tokenize (aIS, t -> { System.out.println (t); });
+      new CSSTokenizer ().setDebugMode (false).tokenize (aIS, t -> { LOGGER.info (t.toString ()); });
     }
   }
 }

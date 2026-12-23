@@ -133,27 +133,6 @@
         </excludes>
       </resource>
     </resources>
-    <pluginManagement>
-      <plugins>
-        <plugin>
-          <groupId>de.thetaphi</groupId>
-          <artifactId>forbiddenapis</artifactId>
-          <configuration>
-            <bundledSignatures>
-              <bundledSignature>jdk-unsafe</bundledSignature>
-              <bundledSignature>jdk-deprecated</bundledSignature>
-              <bundledSignature>jdk-reflection</bundledSignature>
-              <bundledSignature>jdk-internal</bundledSignature>
-              <bundledSignature>jdk-non-portable</bundledSignature>
-              <!-- Used in generated classes  
-              <bundledSignature>jdk-system-out</bundledSignature>
-              -->
-            </bundledSignatures>
-          </configuration>
-        </plugin>
-      </plugins>
-    </pluginManagement>
-    
     <plugins>
       <plugin>
         <groupId>com.helger.maven</groupId>

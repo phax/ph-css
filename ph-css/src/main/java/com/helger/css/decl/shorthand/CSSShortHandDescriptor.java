@@ -18,6 +18,7 @@ package com.helger.css.decl.shorthand;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -41,6 +42,7 @@ import com.helger.css.writer.CSSWriterSettings;
  * @author Philip Helger
  * @since 3.7.4
  */
+@Immutable
 public class CSSShortHandDescriptor
 {
   private final ECSSProperty m_eProperty;

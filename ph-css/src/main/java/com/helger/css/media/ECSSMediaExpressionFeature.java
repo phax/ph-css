@@ -115,11 +115,19 @@ public enum ECSSMediaExpressionFeature implements IHasName
   _O_MAX_DEVICE_PIXEL_RATIO ("-o-max-device-pixel-ratio"),
   _O_MIN_DEVICE_PIXEL_RATIO ("-o-min-device-pixel-ratio");
 
-  // Old name with a typo
+  /**
+   * Old name with a typo.
+   *
+   * @deprecated Use {@link #MAX_MOZ_DEVICE_PIXEL_RATIO} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.2.0")
   public static final ECSSMediaExpressionFeature MAX_MOZ_DEVICE_PIXEL_RATION = MAX_MOZ_DEVICE_PIXEL_RATIO;
 
-  // Old name with a typo
+  /**
+   * Old name with a typo.
+   *
+   * @deprecated Use {@link #MIN_MOZ_DEVICE_PIXEL_RATIO} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.2.0")
   public static final ECSSMediaExpressionFeature MIN_MOZ_DEVICE_PIXEL_RATION = MIN_MOZ_DEVICE_PIXEL_RATIO;
 

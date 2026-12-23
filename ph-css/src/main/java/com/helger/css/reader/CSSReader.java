@@ -357,6 +357,7 @@ public final class CSSReader
    *        The charset to be used in case neither a <code>@charset</code> rule nor a BOM is
    *        present. May not be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -378,6 +379,7 @@ public final class CSSReader
    *        An optional custom error handler that can be used to collect the recoverable parsing
    *        errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -403,6 +405,7 @@ public final class CSSReader
    *        An optional custom exception handler that can be used to collect the unrecoverable
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -432,6 +435,7 @@ public final class CSSReader
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
    * @since 3.7.3
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -493,6 +497,7 @@ public final class CSSReader
    *        errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
    * @since 3.7.3
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -514,6 +519,7 @@ public final class CSSReader
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
    * @since 3.7.3
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -538,6 +544,7 @@ public final class CSSReader
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
    * @since 3.7.3
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -573,6 +580,7 @@ public final class CSSReader
    *        The charset to be used in case neither a <code>@charset</code> rule nor a BOM is
    *        present. May not be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -594,6 +602,7 @@ public final class CSSReader
    *        An optional custom error handler that can be used to collect the recoverable parsing
    *        errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -619,6 +628,7 @@ public final class CSSReader
    *        An optional custom exception handler that can be used to collect the unrecoverable
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -647,6 +657,7 @@ public final class CSSReader
    *        An optional custom exception handler that can be used to collect the unrecoverable
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -706,6 +717,7 @@ public final class CSSReader
    *        The charset to be used in case neither a <code>@charset</code> rule nor a BOM is
    *        present. May not be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -731,6 +743,7 @@ public final class CSSReader
    *        An optional custom error handler that can be used to collect the recoverable parsing
    *        errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -841,6 +854,7 @@ public final class CSSReader
    *        An optional custom exception handler that can be used to collect the unrecoverable
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -872,6 +886,7 @@ public final class CSSReader
    *        An optional custom exception handler that can be used to collect the unrecoverable
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")
@@ -907,6 +922,11 @@ public final class CSSReader
     ValueEnforcer.notNull (aISP, "InputStreamProvider");
     ValueEnforcer.notNull (aSettings, "Settings");
 
+    // Use the default CSS exception handler if none is provided
+    ICSSParseExceptionCallback aRealParseExceptionHandler = aSettings.getCustomExceptionHandler ();
+    if (aRealParseExceptionHandler == null)
+      aRealParseExceptionHandler = getDefaultParseExceptionHandler ();
+
     Charset aCharsetToUse;
 
     // Check if the CSS contains a declared charset or as an alternative use the
@@ -919,6 +939,7 @@ public final class CSSReader
     catch (final IllegalStateException ex)
     {
       // Failed to parse CSS at a very low level
+      aRealParseExceptionHandler.onException (new ParseException (ex.getMessage ()));
       return null;
     }
     if (aDeclaredCharset != null)
@@ -952,11 +973,6 @@ public final class CSSReader
       ICSSParseErrorHandler aRealParseErrorHandler = aSettings.getCustomErrorHandler ();
       if (aRealParseErrorHandler == null)
         aRealParseErrorHandler = getDefaultParseErrorHandler ();
-
-      // Use the default CSS exception handler if none is provided
-      ICSSParseExceptionCallback aRealParseExceptionHandler = aSettings.getCustomExceptionHandler ();
-      if (aRealParseExceptionHandler == null)
-        aRealParseExceptionHandler = getDefaultParseExceptionHandler ();
 
       final boolean bBrowserCompliantMode = aSettings.isBrowserCompliantMode ();
       final boolean bKeepDeprecatedProperties = aSettings.isKeepDeprecatedProperties ();
@@ -1003,6 +1019,7 @@ public final class CSSReader
    *        parsing errors. May be <code>null</code>.
    * @return <code>null</code> if reading failed, the CSS declarations otherwise.
    * @since 3.7.3
+   * @deprecated Use the version with {@link CSSReaderSettings} instead.
    */
   @Nullable
   @Deprecated (forRemoval = true, since = "8.0.0")

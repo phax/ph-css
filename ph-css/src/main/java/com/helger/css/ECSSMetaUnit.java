@@ -46,7 +46,11 @@ public enum ECSSMetaUnit
    */
   CONTAINER_RELATIVE_LENGTH;
 
-  // Old name with a typo
+  /**
+   * Old name with a typo.
+   *
+   * @deprecated Use {@link #FREQUENCY} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.2.0")
   public static final ECSSMetaUnit FREQUENZY = FREQUENCY;
 

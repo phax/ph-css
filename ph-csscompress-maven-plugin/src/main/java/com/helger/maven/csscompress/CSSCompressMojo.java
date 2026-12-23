@@ -25,9 +25,13 @@ import java.util.function.Function;
 
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.io.EAppend;
 import com.helger.base.system.ENewLineMode;
@@ -46,10 +50,10 @@ import com.helger.io.file.FilenameHelper;
 import com.helger.io.resource.FileSystemResource;
 
 /**
- * @goal csscompress
- * @phase generate-resources
- * @description Compress existing CSS file using ph-css compressor.
+ * Compress existing CSS file using ph-css compressor.
  */
+@NotThreadSafe
+@Mojo (name = "csscompress", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public final class CSSCompressMojo extends AbstractMojo
 {
   private static final String [] EXTENSIONS_CSS_COMPRESSED = { CCSS.FILE_EXTENSION_MIN_CSS,
@@ -59,163 +63,146 @@ public final class CSSCompressMojo extends AbstractMojo
 
   /**
    * The Maven Project.
-   *
-   * @parameter property="project"
-   * @required
-   * @readonly
    */
-  private MavenProject project;
+  @Parameter (defaultValue = "${project}", readonly = true, required = true)
+  private MavenProject m_aProject;
 
   /**
    * The directory where the source CSS files reside. It must be an existing directory.
-   *
-   * @required
-   * @parameter property="sourceDirectory" default-value="${basedir}/src/main/resources"
    */
-  private File sourceDirectory;
+  @Parameter (name = "sourceDirectory", property = "sourceDirectory", defaultValue = "${basedir}/src/main/resources", required = true)
+  private File m_aSourceDirectory;
 
   /**
    * The directory where the target CSS files reside. If the directory is not existing, it is
    * created. If no target directory is provided, the source directory will be used.
-   *
-   * @parameter property="targetDirectory"
    */
-  private File targetDirectory;
+  @Parameter (name = "targetDirectory", property = "targetDirectory")
+  private File m_aTargetDirectory;
 
   /**
    * Should all directories be scanned recursively for CSS files to compress?
-   *
-   * @parameter property="recursive" default-value="true"
    */
-  private boolean recursive = true;
+  @Parameter (name = "recursive", property = "recursive", defaultValue = "true")
+  private boolean m_bRecursive = true;
 
   /**
    * Should unnecessary code be removed (e.g. rules without declarations)?
-   *
-   * @parameter property="removeUnnecessaryCode" default-value="false"
    */
-  private boolean removeUnnecessaryCode = false;
+  @Parameter (name = "removeUnnecessaryCode", property = "removeUnnecessaryCode", defaultValue = "false")
+  private boolean m_bRemoveUnnecessaryCode = false;
 
   /**
    * Should URLs always be quoted? If false they are only quoted when absolutely necessary.
-   *
-   * @parameter property="quoteURLs" default-value="false"
    */
-  private boolean quoteURLs = false;
+  @Parameter (name = "quoteURLs", property = "quoteURLs", defaultValue = "false")
+  private boolean m_bQuoteURLs = false;
 
   /**
    * Should <code>@namespace</code> rules be written?
    *
-   * @parameter property="writeNamespaceRules" default-value="true"
    * @since 1.0.18
    */
-  private boolean writeNamespaceRules = true;
+  @Parameter (name = "writeNamespaceRules", property = "writeNamespaceRules", defaultValue = "true")
+  private boolean m_bWriteNamespaceRules = true;
 
   /**
    * Should <code>@font-face</code> rules be written?
-   *
-   * @parameter property="writeFontFaceRules" default-value="true"
    */
-  private boolean writeFontFaceRules = true;
+  @Parameter (name = "writeFontFaceRules", property = "writeFontFaceRules", defaultValue = "true")
+  private boolean m_bWriteFontFaceRules = true;
 
   /**
    * Should <code>@keyframes</code> rules be written?
-   *
-   * @parameter property="writeKeyframesRules" default-value="true"
    */
-  private boolean writeKeyframesRules = true;
+  @Parameter (name = "writeKeyframesRules", property = "writeKeyframesRules", defaultValue = "true")
+  private boolean m_bWriteKeyframesRules = true;
 
   /**
    * Should <code>@media</code> rules be written?
-   *
-   * @parameter property="writeMediaRules" default-value="true"
    */
-  private boolean writeMediaRules = true;
+  @Parameter (name = "writeMediaRules", property = "writeMediaRules", defaultValue = "true")
+  private boolean m_bWriteMediaRules = true;
 
   /**
    * Should <code>@page</code> rules be written?
-   *
-   * @parameter property="writePageRules" default-value="true"
    */
-  private boolean writePageRules = true;
+  @Parameter (name = "writePageRules", property = "writePageRules", defaultValue = "true")
+  private boolean m_bWritePageRules = true;
 
   /**
    * Should <code>@viewport</code> rules be written?
    *
-   * @parameter property="writeViewportRules" default-value="true"
    * @since 1.0.18
    */
-  private boolean writeViewportRules = true;
+  @Parameter (name = "writeViewportRules", property = "writeViewportRules", defaultValue = "true")
+  private boolean m_bWriteViewportRules = true;
 
   /**
    * Should <code>@supports</code> rules be written?
    *
-   * @parameter property="writeSupportsRules" default-value="true"
    * @since 1.0.18
    */
-  private boolean writeSupportsRules = true;
+  @Parameter (name = "writeSupportsRules", property = "writeSupportsRules", defaultValue = "true")
+  private boolean m_bWriteSupportsRules = true;
 
   /**
    * Should unknown <code>@</code> rules be written?
    *
-   * @parameter property="writeUnknownRules" default-value="true"
    * @since 1.1.0
    */
-  private boolean writeUnknownRules = true;
+  @Parameter (name = "writeUnknownRules", property = "writeUnknownRules", defaultValue = "true")
+  private boolean m_bWriteUnknownRules = true;
 
   /**
    * Should the CSS files be compressed, even if the timestamp of the compressed file is newer than
    * the timestamp of the original CSS file?
-   *
-   * @parameter property="forceCompress" default-value="false"
    */
-  private boolean forceCompress = false;
+  @Parameter (name = "forceCompress", property = "forceCompress", defaultValue = "false")
+  private boolean m_bForceCompress = false;
 
   /**
    * If true some more output is emitted.
-   *
-   * @parameter property="verbose" default-value="false"
    */
-  private boolean verbose = false;
+  @Parameter (name = "verbose", property = "verbose", defaultValue = "false")
+  private boolean m_bVerbose = false;
 
   /**
    * If true the "browser compliant mode" for parsing is selected.
    *
-   * @parameter property="browserCompliantMode" default-value="false"
    * @since 1.4.0
    */
-  private boolean browserCompliantMode = CSSReaderSettings.DEFAULT_BROWSER_COMPLIANT_MODE;
+  @Parameter (name = "browserCompliantMode", property = "browserCompliantMode", defaultValue = "false")
+  private boolean m_bBrowserCompliantMode = CSSReaderSettings.DEFAULT_BROWSER_COMPLIANT_MODE;
 
   /**
    * If true the deprecated properties should be kept when reading, otherwise they are discarded.
    *
-   * @parameter property="keepDeprecatedProperties" default-value="false"
    * @since 7.0.4
    */
-  private boolean keepDeprecatedProperties = CSSReaderSettings.DEFAULT_KEEP_DEPRECATED_PROPERTIES;
+  @Parameter (name = "keepDeprecatedProperties", property = "keepDeprecatedProperties", defaultValue = "false")
+  private boolean m_bKeepDeprecatedProperties = CSSReaderSettings.DEFAULT_KEEP_DEPRECATED_PROPERTIES;
 
   /**
    * The encoding of the source CSS files to be used for reading the CSS file in case neither
    * a @charset rule nor a BOM is present.
-   *
-   * @parameter property="sourceEncoding" default-value="ISO-8859-1"
    */
-  private String sourceEncoding = CSSReaderSettings.DEFAULT_CHARSET.name ();
+  @Parameter (name = "sourceEncoding", property = "sourceEncoding", defaultValue = "ISO-8859-1")
+  private String m_sSourceEncoding = CSSReaderSettings.DEFAULT_CHARSET.name ();
 
   /**
    * The filename extension that should be used for the minified/compressed CSS file.
-   *
-   * @parameter property="targetFileExtension" default-value=".min.css"
    */
-  private String targetFileExtension = CCSS.FILE_EXTENSION_MIN_CSS;
+  @Parameter (name = "targetFileExtension", property = "targetFileExtension", defaultValue = ".min.css")
+  private String m_sTargetFileExtension = CCSS.FILE_EXTENSION_MIN_CSS;
 
   /**
    * The encoding of the target CSS files to be used for writing the CSS file.
    *
-   * @parameter property="targetEncoding" default-value="UTF-8"
    * @since 1.4.0
    */
-  private String targetEncoding = StandardCharsets.UTF_8.name ();
+  @Parameter (name = "targetEncoding", property = "targetEncoding", defaultValue = "UTF-8")
+  private String m_sTargetEncoding = StandardCharsets.UTF_8.name ();
 
   /**
    * The new line mode to be used for writing the files. Valid values are <code>win</code> to use
@@ -223,135 +210,135 @@ public final class CSSCompressMojo extends AbstractMojo
    * use the system default line ending. By default the Unix new line mode is used for backwards
    * compatibility.
    *
-   * @parameter property="newLineMode"
    * @since 1.5.1
    */
-  private ENewLineMode newLineMode = CSSWriterSettings.DEFAULT_NEW_LINE_MODE;
+  @Parameter (name = "newLineMode", property = "newLineMode")
+  private ENewLineMode m_eNewLineMode = CSSWriterSettings.DEFAULT_NEW_LINE_MODE;
 
   public void setSourceDirectory (final File aDir) throws IOException
   {
-    sourceDirectory = aDir;
-    if (!sourceDirectory.isAbsolute ())
-      sourceDirectory = new File (project.getBasedir (), aDir.getPath ()).getCanonicalFile ();
-    if (!sourceDirectory.exists ())
-      getLog ().error ("CSS source directory '" + sourceDirectory + "' does not exist!");
+    m_aSourceDirectory = aDir;
+    if (!m_aSourceDirectory.isAbsolute ())
+      m_aSourceDirectory = new File (m_aProject.getBasedir (), aDir.getPath ()).getCanonicalFile ();
+    if (!m_aSourceDirectory.exists ())
+      getLog ().error ("CSS source directory '" + m_aSourceDirectory + "' does not exist!");
   }
 
   public void setTargetDirectory (final File aDir) throws IOException
   {
-    targetDirectory = aDir;
-    if (!targetDirectory.isAbsolute ())
-      targetDirectory = new File (project.getBasedir (), aDir.getPath ()).getCanonicalFile ();
+    m_aTargetDirectory = aDir;
+    if (!m_aTargetDirectory.isAbsolute ())
+      m_aTargetDirectory = new File (m_aProject.getBasedir (), aDir.getPath ()).getCanonicalFile ();
     // The creation happens below, if the prerequisites are fulfilled
   }
 
   public void setRecursive (final boolean bRecursive)
   {
-    recursive = bRecursive;
+    m_bRecursive = bRecursive;
   }
 
   public void setRemoveUnnecessaryCode (final boolean bRemoveUnnecessaryCode)
   {
-    removeUnnecessaryCode = bRemoveUnnecessaryCode;
+    m_bRemoveUnnecessaryCode = bRemoveUnnecessaryCode;
   }
 
   public void setQuoteURLs (final boolean bQuoteURLs)
   {
-    quoteURLs = bQuoteURLs;
+    m_bQuoteURLs = bQuoteURLs;
   }
 
   public void setWriteNamespaceRules (final boolean bWriteNamespaceRules)
   {
-    writeNamespaceRules = bWriteNamespaceRules;
+    m_bWriteNamespaceRules = bWriteNamespaceRules;
   }
 
   public void setWriteFontFaceRules (final boolean bWriteFontFaceRules)
   {
-    writeFontFaceRules = bWriteFontFaceRules;
+    m_bWriteFontFaceRules = bWriteFontFaceRules;
   }
 
   public void setWriteKeyframesRules (final boolean bWriteKeyframesRules)
   {
-    writeKeyframesRules = bWriteKeyframesRules;
+    m_bWriteKeyframesRules = bWriteKeyframesRules;
   }
 
   public void setWriteMediaRules (final boolean bWriteMediaRules)
   {
-    writeMediaRules = bWriteMediaRules;
+    m_bWriteMediaRules = bWriteMediaRules;
   }
 
   public void setWritePageRules (final boolean bWritePageRules)
   {
-    writePageRules = bWritePageRules;
+    m_bWritePageRules = bWritePageRules;
   }
 
   public void setWriteViewportRules (final boolean bWriteViewportRules)
   {
-    writeViewportRules = bWriteViewportRules;
+    m_bWriteViewportRules = bWriteViewportRules;
   }
 
   public void setWriteSupportsRules (final boolean bWriteSupportsRules)
   {
-    writeSupportsRules = bWriteSupportsRules;
+    m_bWriteSupportsRules = bWriteSupportsRules;
   }
 
   public void setWriteUnknownRules (final boolean bWriteUnknownRules)
   {
-    writeUnknownRules = bWriteUnknownRules;
+    m_bWriteUnknownRules = bWriteUnknownRules;
   }
 
   public void setForceCompress (final boolean bForceCompress)
   {
-    forceCompress = bForceCompress;
+    m_bForceCompress = bForceCompress;
   }
 
   public void setVerbose (final boolean bVerbose)
   {
-    verbose = bVerbose;
+    m_bVerbose = bVerbose;
   }
 
   public void setBrowserCompliantMode (final boolean bBrowserCompliantMode)
   {
-    browserCompliantMode = bBrowserCompliantMode;
+    m_bBrowserCompliantMode = bBrowserCompliantMode;
   }
 
   public void setKeepDeprecatedProperties (final boolean bKeepDeprecatedProperties)
   {
-    keepDeprecatedProperties = bKeepDeprecatedProperties;
+    m_bKeepDeprecatedProperties = bKeepDeprecatedProperties;
   }
 
   public void setSourceEncoding (final String sSourceEncoding)
   {
     // Throws an exception on an illegal charset
     CharsetHelper.getCharsetFromName (sSourceEncoding);
-    sourceEncoding = sSourceEncoding;
+    m_sSourceEncoding = sSourceEncoding;
   }
 
   public void setTargetFileExtension (final String sTargetFileExtension)
   {
-    targetFileExtension = sTargetFileExtension;
+    m_sTargetFileExtension = sTargetFileExtension;
   }
 
   public void setTargetEncoding (final String sTargetEncoding)
   {
     // Throws an exception on an illegal charset
     CharsetHelper.getCharsetFromName (sTargetEncoding);
-    targetEncoding = sTargetEncoding;
+    m_sTargetEncoding = sTargetEncoding;
   }
 
   public void setNewLineMode (final String sNewLineMode)
   {
     if ("win".equalsIgnoreCase (sNewLineMode) || "windows".equalsIgnoreCase (sNewLineMode))
-      newLineMode = ENewLineMode.WINDOWS;
+      m_eNewLineMode = ENewLineMode.WINDOWS;
     else
       if ("linux".equalsIgnoreCase (sNewLineMode) || "unix".equalsIgnoreCase (sNewLineMode))
-        newLineMode = ENewLineMode.UNIX;
+        m_eNewLineMode = ENewLineMode.UNIX;
       else
         if ("mac".equalsIgnoreCase (sNewLineMode) || "apple".equalsIgnoreCase (sNewLineMode))
-          newLineMode = ENewLineMode.MAC;
+          m_eNewLineMode = ENewLineMode.MAC;
         else
           if ("system".equalsIgnoreCase (sNewLineMode))
-            newLineMode = ENewLineMode.DEFAULT;
+            m_eNewLineMode = ENewLineMode.DEFAULT;
   }
 
   /**
@@ -373,7 +360,7 @@ public final class CSSCompressMojo extends AbstractMojo
   @NonNull
   private String _getSourceRelativePath (@NonNull final File aFile)
   {
-    return aFile.getAbsolutePath ().substring (sourceDirectory.getAbsolutePath ().length () + 1);
+    return aFile.getAbsolutePath ().substring (m_aSourceDirectory.getAbsolutePath ().length () + 1);
   }
 
   private void _compressCSSFile (@NonNull final File aSourceFile)
@@ -382,28 +369,28 @@ public final class CSSCompressMojo extends AbstractMojo
 
     // Compress the file only if the compressed file is older than the original
     // file. Note: lastModified on a non-existing file returns 0L
-    final boolean bTargetDirEqualsSourceDir = targetDirectory == null ||
-                                              targetDirectory.getAbsolutePath ()
-                                                             .equals (sourceDirectory.getAbsolutePath ());
+    final boolean bTargetDirEqualsSourceDir = m_aTargetDirectory == null ||
+                                              m_aTargetDirectory.getAbsolutePath ()
+                                                             .equals (m_aSourceDirectory.getAbsolutePath ());
     final File aCompressedFile;
     {
       if (bTargetDirEqualsSourceDir)
       {
         // Use the custom extension
         aCompressedFile = new File (FilenameHelper.getWithoutExtension (aSourceFile.getAbsolutePath ()) +
-                                    targetFileExtension);
+                                    m_sTargetFileExtension);
       }
       else
       {
         // Source and target are different
-        aCompressedFile = new File (targetDirectory,
-                                    FilenameHelper.getWithoutExtension (sSourceRelativePath) + targetFileExtension);
+        aCompressedFile = new File (m_aTargetDirectory,
+                                    FilenameHelper.getWithoutExtension (sSourceRelativePath) + m_sTargetFileExtension);
       }
     }
 
-    if (aCompressedFile.lastModified () < aSourceFile.lastModified () || forceCompress)
+    if (aCompressedFile.lastModified () < aSourceFile.lastModified () || m_bForceCompress)
     {
-      if (verbose)
+      if (m_bVerbose)
         getLog ().info ("Start compressing CSS file " + sSourceRelativePath);
       else
         getLog ().debug ("Start compressing CSS file " + sSourceRelativePath);
@@ -411,11 +398,11 @@ public final class CSSCompressMojo extends AbstractMojo
       final ICSSParseExceptionCallback aExHdl = ex -> getLog ().error ("Failed to parse CSS file " +
                                                                        sSourceRelativePath,
                                                                        ex);
-      final Charset aFallbackCharset = CharsetHelper.getCharsetFromName (sourceEncoding);
+      final Charset aFallbackCharset = CharsetHelper.getCharsetFromName (m_sSourceEncoding);
       final CSSReaderSettings aSettings = new CSSReaderSettings ().setFallbackCharset (aFallbackCharset)
                                                                   .setCustomExceptionHandler (aExHdl)
-                                                                  .setBrowserCompliantMode (browserCompliantMode)
-                                                                  .setKeepDeprecatedProperties (keepDeprecatedProperties);
+                                                                  .setBrowserCompliantMode (m_bBrowserCompliantMode)
+                                                                  .setKeepDeprecatedProperties (m_bKeepDeprecatedProperties);
       final CascadingStyleSheet aCSS = CSSReader.readFromFile (aSourceFile, aSettings);
       if (aCSS != null)
       {
@@ -425,19 +412,19 @@ public final class CSSCompressMojo extends AbstractMojo
         {
           final CSSWriterSettings aWriterSettings = new CSSWriterSettings ();
           aWriterSettings.setOptimizedOutput (true);
-          aWriterSettings.setRemoveUnnecessaryCode (removeUnnecessaryCode);
-          aWriterSettings.setNewLineMode (newLineMode);
-          aWriterSettings.setQuoteURLs (quoteURLs);
-          aWriterSettings.setWriteNamespaceRules (writeNamespaceRules);
-          aWriterSettings.setWriteFontFaceRules (writeFontFaceRules);
-          aWriterSettings.setWriteKeyframesRules (writeKeyframesRules);
-          aWriterSettings.setWriteMediaRules (writeMediaRules);
-          aWriterSettings.setWritePageRules (writePageRules);
-          aWriterSettings.setWriteViewportRules (writeViewportRules);
-          aWriterSettings.setWriteSupportsRules (writeSupportsRules);
-          aWriterSettings.setWriteUnknownRules (writeUnknownRules);
+          aWriterSettings.setRemoveUnnecessaryCode (m_bRemoveUnnecessaryCode);
+          aWriterSettings.setNewLineMode (m_eNewLineMode);
+          aWriterSettings.setQuoteURLs (m_bQuoteURLs);
+          aWriterSettings.setWriteNamespaceRules (m_bWriteNamespaceRules);
+          aWriterSettings.setWriteFontFaceRules (m_bWriteFontFaceRules);
+          aWriterSettings.setWriteKeyframesRules (m_bWriteKeyframesRules);
+          aWriterSettings.setWriteMediaRules (m_bWriteMediaRules);
+          aWriterSettings.setWritePageRules (m_bWritePageRules);
+          aWriterSettings.setWriteViewportRules (m_bWriteViewportRules);
+          aWriterSettings.setWriteSupportsRules (m_bWriteSupportsRules);
+          aWriterSettings.setWriteUnknownRules (m_bWriteUnknownRules);
 
-          final Charset aTargetCharset = CharsetHelper.getCharsetFromName (targetEncoding);
+          final Charset aTargetCharset = CharsetHelper.getCharsetFromName (m_sTargetEncoding);
           new CSSWriter (aWriterSettings).writeCSS (aCSS, aDestFile.getWriter (aTargetCharset, EAppend.TRUNCATE));
         }
         catch (final IOException ex)
@@ -448,7 +435,7 @@ public final class CSSCompressMojo extends AbstractMojo
     }
     else
     {
-      if (verbose)
+      if (m_bVerbose)
         getLog ().info ("Ignoring already compressed CSS file " + sSourceRelativePath);
       else
         getLog ().debug ("Ignoring already compressed CSS file " + sSourceRelativePath);
@@ -462,7 +449,7 @@ public final class CSSCompressMojo extends AbstractMojo
       if (aChild.isDirectory ())
       {
         // Shall we recurse into sub-directories?
-        if (recursive)
+        if (m_bRecursive)
           _scanDirectory (aChild);
       }
       else
@@ -478,30 +465,30 @@ public final class CSSCompressMojo extends AbstractMojo
 
   public void execute () throws MojoExecutionException
   {
-    if (verbose)
-      getLog ().info ("Start compressing CSS files in directory " + sourceDirectory.getPath ());
+    if (m_bVerbose)
+      getLog ().info ("Start compressing CSS files in directory " + m_aSourceDirectory.getPath ());
 
     // Consistency check
-    if (targetDirectory != null)
+    if (m_aTargetDirectory != null)
     {
       // Case insensitive comparison on Windows
       final boolean bCaseInsensitiveOS = EOperatingSystem.getCurrentOS ().isWindowsBased ();
       final Function <File, String> fGetPath = bCaseInsensitiveOS ? f -> f.getAbsolutePath ().toLowerCase (Locale.ROOT)
                                                                   : File::getAbsolutePath;
 
-      if (recursive && fGetPath.apply (targetDirectory).startsWith (fGetPath.apply (sourceDirectory)))
+      if (m_bRecursive && fGetPath.apply (m_aTargetDirectory).startsWith (fGetPath.apply (m_aSourceDirectory)))
       {
         throw new IllegalStateException ("Target directory MUST NOT be a child of the source directory in recursive mode");
       }
 
       // Make sure, target directory exists
-      if (!targetDirectory.exists ())
+      if (!m_aTargetDirectory.exists ())
       {
-        getLog ().info ("CSS target directory '" + targetDirectory + "' does not exist and will be created!");
-        FileOperationManager.INSTANCE.createDirRecursive (targetDirectory);
+        getLog ().info ("CSS target directory '" + m_aTargetDirectory + "' does not exist and will be created!");
+        FileOperationManager.INSTANCE.createDirRecursive (m_aTargetDirectory);
       }
     }
 
-    _scanDirectory (sourceDirectory);
+    _scanDirectory (m_aSourceDirectory);
   }
 }

@@ -18,6 +18,8 @@ package com.helger.css.supplementary.wiki;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.helger.css.CSSSourceLocation;
 import com.helger.css.decl.CSSDeclaration;
@@ -36,6 +38,8 @@ import com.helger.css.reader.CSSReader;
  */
 public final class WikiVisitUrls
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (WikiVisitUrls.class);
+
   public static String getSourceLocationString (@NonNull final CSSSourceLocation aSourceLoc)
   {
     return "source location reaches from [" +
@@ -61,10 +65,10 @@ public final class WikiVisitUrls
       @Override
       public void onImport (@NonNull final CSSImportRule aImportRule)
       {
-        System.out.println ("Import: " +
-                            aImportRule.getLocationString () +
-                            " - " +
-                            getSourceLocationString (aImportRule.getSourceLocation ()));
+        LOGGER.info ("Import: " +
+                     aImportRule.getLocationString () +
+                     " - " +
+                     getSourceLocationString (aImportRule.getSourceLocation ()));
       }
 
       // Call for URLs outside of URLs
@@ -73,11 +77,11 @@ public final class WikiVisitUrls
                                     @NonNull final CSSDeclaration aDeclaration,
                                     @NonNull final CSSExpressionMemberTermURI aURITerm)
       {
-        System.out.println (aDeclaration.getProperty () +
-                            " - references: " +
-                            aURITerm.getURIString () +
-                            " - " +
-                            getSourceLocationString (aURITerm.getSourceLocation ()));
+        LOGGER.info (aDeclaration.getProperty () +
+                     " - references: " +
+                     aURITerm.getURIString () +
+                     " - " +
+                     getSourceLocationString (aURITerm.getSourceLocation ()));
       }
     });
   }

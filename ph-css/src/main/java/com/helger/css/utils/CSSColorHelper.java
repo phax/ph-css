@@ -26,6 +26,7 @@ import com.helger.annotation.RegEx;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringHex;
+import com.helger.base.string.StringReplace;
 import com.helger.cache.regex.RegExHelper;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.css.decl.CSSHSL;
@@ -179,7 +180,7 @@ public final class CSSColorHelper
    */
   private static boolean _isChannelArgs (@NonNull final String sArgs)
   {
-    final ICommonsList <String> aParts = CSSValueHelper.getSplitByWhitespace (sArgs.replace ("/", " / "));
+    final ICommonsList <String> aParts = CSSValueHelper.getSplitByWhitespace (StringReplace.replaceAll (sArgs, "/", " / "));
     int nChannels = aParts.size ();
     if (nChannels >= 2 && "/".equals (aParts.get (nChannels - 2)))
     {

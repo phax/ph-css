@@ -19,11 +19,13 @@ package com.helger.css.decl;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.state.EChange;
 import com.helger.collection.commons.ICommonsList;
 
+@NotThreadSafe
 public class CSSPropertyRuleDeclarationList extends CSSWritableList <CSSPropertyRuleDeclaration>
 {
   public CSSPropertyRuleDeclarationList ()

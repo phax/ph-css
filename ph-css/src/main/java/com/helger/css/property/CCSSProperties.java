@@ -2384,15 +2384,21 @@ public final class CCSSProperties
   public static final ICSSProperty Y = new CSSPropertyNumber (ECSSProperty.Y, true);
   public static final ICSSProperty ZOOM = new CSSPropertyFree (ECSSProperty.ZOOM);
 
-  /** Use {@link #JUSTIFY_CONTENT} instead. */
+  /**
+   * @deprecated Use {@link #JUSTIFY_CONTENT} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.3.0")
   @ChangeNextMajorRelease ("Remove this misspelled constant")
   public static final ICSSProperty JUSITFY_CONTENT = JUSTIFY_CONTENT;
-  /** Use {@link #JUSTIFY_ITEMS} instead. */
+  /**
+   * @deprecated Use {@link #JUSTIFY_ITEMS} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.3.0")
   @ChangeNextMajorRelease ("Remove this misspelled constant")
   public static final ICSSProperty JUSITFY_ITEMS = JUSTIFY_ITEMS;
-  /** Use {@link #JUSTIFY_SELF} instead. */
+  /**
+   * @deprecated Use {@link #JUSTIFY_SELF} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.3.0")
   @ChangeNextMajorRelease ("Remove this misspelled constant")
   public static final ICSSProperty JUSITFY_SELF = JUSTIFY_SELF;

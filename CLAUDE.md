@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-ph-css is a Java-based CSS 3 parser and builder library (v8.4.0-SNAPSHOT). It parses CSS into a Java object model, supports traversal/modification via the visitor pattern, and can serialize back to CSS. The companion module `ph-csscompress-maven-plugin` provides build-time CSS compression.
+ph-css is a Java-based CSS 3 parser and builder library (v8.4.2-SNAPSHOT). It parses CSS into a Java object model, supports traversal/modification via the visitor pattern, and can serialize back to CSS. The companion module `ph-csscompress-maven-plugin` provides build-time CSS compression.
 
 ## Build Commands
 
@@ -75,8 +75,8 @@ JavaCC generates parser sources into `target/generated-sources/jjtree` and `targ
 
 ### Key Dependencies
 
-- `ph-commons` (12.1.5) - Collection types (`ICommonsList`, `CommonsArrayList`), I/O utilities, type conversion
-- `ph-javacc-maven-plugin` (5.0.1) - Parser generation from `.jjt` grammars
+- `ph-commons` (12.9.4, via `ph-commons-bom`) - Collection types (`ICommonsList`, `CommonsArrayList`), I/O utilities, type conversion
+- `ph-javacc-maven-plugin` (5.0.3) - Parser generation from `.jjt` grammars
 - JUnit 4 for tests
 
 ## Test Resources
@@ -92,4 +92,8 @@ CSS test files live in `ph-css/src/test/resources/testfiles/css30/`:
 See the global rules in `~/.claude/rules/naming.md` for Hungarian notation, formatting, and naming. Key project-specific points:
 - OSGi bundle packaging (`<packaging>bundle</packaging>`) via `maven-bundle-plugin`
 - Apache 2.0 license header required on all Java files (enforced by `license-maven-plugin`)
-- Forbidden APIs plugin blocks unsafe/deprecated JDK usage
+- Forbidden APIs plugin (`de.thetaphi:forbiddenapis`) is activated in the root `pom.xml` with the `ph-forbidden-apis` signatures and checks main and test code of all modules. `System.out` / `System.err` are forbidden in tests too - use a `LOGGER`. The only excludes are generated classes (`SimpleNode`, `StreamProvider` from JavaCC, `HelpMojo` from the maven-plugin-plugin)
+- Every public class declares `@Immutable`, `@ThreadSafe` or `@NotThreadSafe` (exception classes excepted); the CSS object model classes are `@NotThreadSafe`
+- The CSS object model is mutable as a whole, so its interfaces (e.g. `IHasCSSDeclarations`, `ICSSSourceLocationAware`) keep their setters in the `I...` interface (meta ADR-0028)
+- Deprecated elements carry `@Deprecated (forRemoval = true, since = "...")` and a Javadoc `@deprecated` naming the replacement
+- `CSSCompressMojo` uses the Maven plugin annotations (no legacy Javadoc `@goal` / `@parameter` tags). Its fields keep Hungarian notation (meta ADR-0004): the public parameter name is set via `@Parameter (name = "...")` and every such parameter needs a public `set...` setter, because Maven injects by parameter name

@@ -18,6 +18,7 @@ package com.helger.css.decl.shorthand;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
@@ -43,6 +44,7 @@ import com.helger.css.writer.CSSWriterSettings;
  * @author Philip Helger
  * @since 8.3.0
  */
+@Immutable
 public class CSSShortHandDescriptorFont extends CSSShortHandDescriptor
 {
   public CSSShortHandDescriptorFont (@NonNull final ECSSProperty eProperty,

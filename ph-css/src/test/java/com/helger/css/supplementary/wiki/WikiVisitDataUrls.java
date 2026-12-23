@@ -18,6 +18,8 @@ package com.helger.css.supplementary.wiki;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.helger.css.decl.CSSDeclaration;
 import com.helger.css.decl.CSSExpressionMemberTermURI;
@@ -38,6 +40,8 @@ import com.helger.css.utils.CSSDataURL;
  */
 public final class WikiVisitDataUrls
 {
+  private static final Logger LOGGER = LoggerFactory.getLogger (WikiVisitDataUrls.class);
+
   public void readFromStyleAttributeWithAPI ()
   {
     final String sStyle = "@import '/folder/foobar.css';\n" +
@@ -50,7 +54,7 @@ public final class WikiVisitDataUrls
       @Override
       public void onImport (@NonNull final CSSImportRule aImportRule)
       {
-        System.out.println ("Import: " + aImportRule.getLocationString ());
+        LOGGER.info ("Import: " + aImportRule.getLocationString ());
       }
 
       // Call for URLs outside of URLs
@@ -64,13 +68,13 @@ public final class WikiVisitDataUrls
         if (aURI.isDataURL ())
         {
           final CSSDataURL aDataURL = aURI.getAsDataURL ();
-          System.out.println (aDeclaration.getProperty () +
-                              " - references data URL with " +
-                              aDataURL.getContentLength () +
-                              " bytes of content");
+          LOGGER.info (aDeclaration.getProperty () +
+                       " - references data URL with " +
+                       aDataURL.getContentLength () +
+                       " bytes of content");
         }
         else
-          System.out.println (aDeclaration.getProperty () + " - references regular URL: " + aURI.getURI ());
+          LOGGER.info (aDeclaration.getProperty () + " - references regular URL: " + aURI.getURI ());
       }
     });
   }

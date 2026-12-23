@@ -903,17 +903,23 @@ public enum ECSSProperty implements IHasName
   _WEBKIT_TRANSFORM_ORIGIN_Z ("-webkit-transform-origin-z"),
   _WEBKIT_USER_DRAG ("-webkit-user-drag");
 
-  /** Use {@link #JUSTIFY_CONTENT} instead. */
+  /**
+   * @deprecated Use {@link #JUSTIFY_CONTENT} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.3.0")
   @ChangeNextMajorRelease ("Remove this misspelled constant")
   public static final ECSSProperty JUSITFY_CONTENT = JUSTIFY_CONTENT;
 
-  /** Use {@link #JUSTIFY_ITEMS} instead. */
+  /**
+   * @deprecated Use {@link #JUSTIFY_ITEMS} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.3.0")
   @ChangeNextMajorRelease ("Remove this misspelled constant")
   public static final ECSSProperty JUSITFY_ITEMS = JUSTIFY_ITEMS;
 
-  /** Use {@link #JUSTIFY_SELF} instead. */
+  /**
+   * @deprecated Use {@link #JUSTIFY_SELF} instead.
+   */
   @Deprecated (forRemoval = true, since = "8.3.0")
   @ChangeNextMajorRelease ("Remove this misspelled constant")
   public static final ECSSProperty JUSITFY_SELF = JUSTIFY_SELF;
